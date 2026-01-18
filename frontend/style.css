@@ -1,0 +1,253 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #0b1c2d, #1a2332);
+  color: #fff;
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+  z-index: -1;
+}
+
+@keyframes gridMove {
+  to {
+    transform: translate(50px, 50px);
+  }
+}
+
+
+header {
+  padding: 30px;
+  background: #081726;
+  border-bottom: 2px solid #e6b800;
+  text-align: center;
+}
+
+.header-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-content i {
+  font-size: 2rem;
+  color: #e6b800;
+}
+
+#date {
+  color: #e6b800;
+}
+
+#balance {
+  font-size: 2.5rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #e6b800, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* MAIN */
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+
+.form-card {
+  background: rgba(8, 23, 38, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.form-card h2 {
+  color: #e6b800;
+  margin-bottom: 25px;
+  display: flex;
+  gap: 10px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr 2fr 1.5fr;
+  gap: 20px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #0b1c2d, #081726);
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: 0.3s;
+  position: relative;
+}
+
+.input-group i {
+  color: #e6b800;
+}
+
+
+.input-group input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.05rem;
+}
+
+.input-group input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input-group input:focus {
+  outline: none;
+}
+
+
+.select-group select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.05rem;
+  cursor: pointer;
+
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.select-group::after {
+  content: "▾";
+  position: absolute;
+  right: 16px;
+  color: #e6b800;
+  pointer-events: none;
+}
+
+.select-group select option {
+  background: #0b1c2d;
+  color: #fff;
+}
+
+.select-group select:focus {
+  outline: none;
+}
+
+
+.input-group:focus-within {
+  border-color: #e6b800;
+  box-shadow: 0 0 0 2px rgba(230, 184, 0, 0.3);
+}
+
+
+button {
+  background: linear-gradient(45deg, #e6b800, #ffd700);
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(230, 184, 0, 0.4);
+}
+
+.tables {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.table-card {
+  background: rgba(8, 23, 38, 0.95);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.table-card h3 {
+  color: #e6b800;
+  margin-bottom: 15px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  color: #e6b800;
+  border-bottom: 1px solid #1a2332;
+}
+
+td {
+  padding: 10px 0;
+  border-bottom: 1px solid #1a2332;
+}
+
+td:last-child {
+  text-align: right;
+}
+
+td button {
+  background: #f44336;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+
+td button:hover {
+  background: #d32f2f;
+}
+
+.charts {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-card {
+  background: rgba(8, 23, 38, 0.95);
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .form-grid,
+  .tables,
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  #balance {
+    font-size: 2rem;
+  }
+}

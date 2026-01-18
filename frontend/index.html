@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Finance Core</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="header-content">
+        <i class="fas fa-chart-line"></i>
+        <div>
+          <div id="date"></div>
+          <div id="balance">R$ 0,00</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="form-section">
+        <div class="form-card">
+          <h2><i class="fas fa-plus-circle"></i> Adicionar Transação</h2>
+
+          <div class="form-grid">
+            <div class="input-group">
+              <i class="fas fa-tag"></i>
+              <input id="desc" placeholder="Descrição" />
+            </div>
+
+            <div class="input-group">
+              <i class="fas fa-dollar-sign"></i>
+              <input id="value" placeholder="Valor (ex: 1200.50)" />
+            </div>
+
+            <div class="input-group select-group">
+              <i class="fas fa-list"></i>
+              <select id="type">
+                <option value="entrada">Entrada</option>
+                <option value="custo">Custo</option>
+              </select>
+            </div>
+
+            <button id="addBtn"><i class="fas fa-plus"></i> Adicionar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tables">
+        <div class="table-card">
+          <h3><i class="fas fa-arrow-up"></i> Entradas</h3>
+          <table id="entradasTable">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="table-card">
+          <h3><i class="fas fa-arrow-down"></i> Custos</h3>
+          <table id="custosTable">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Valor</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-pie"></i> Distribuição</h3>
+          <canvas id="pie"></canvas>
+        </div>
+
+        <div class="chart-card">
+          <h3><i class="fas fa-chart-bar"></i> Comparação</h3>
+          <canvas id="bar"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
